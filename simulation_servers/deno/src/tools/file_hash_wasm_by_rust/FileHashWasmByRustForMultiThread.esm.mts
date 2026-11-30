@@ -384,9 +384,9 @@ export async function FileHashWasmByRustForFilePathForMultiThread( {
   hashOptions?: Partial<Record<T_HashTypeKey, T_EncodeType>>;
   chunkSize?: number;
 } = {} ): Promise<Partial<Record<T_HashTypeKey, T_EncodeType>>>{
-  startTimer = performance.now();
-
   CheckHashTypes( hashOptions );
+
+  startTimer = performance.now();
 
   const threadQuantity: number = cpus().length - 1;
 
