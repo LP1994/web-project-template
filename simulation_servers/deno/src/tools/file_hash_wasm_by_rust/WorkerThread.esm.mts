@@ -30,6 +30,14 @@ import {
   MyConsole,
 } from 'universal_tool_for_deno/UniversalToolForDeno.esm.mts';
 
+export type T_HashName = 'md5' |
+  'sha1' |
+  'sha224' |
+  'sha256' |
+  'sha384' |
+  'sha512' |
+  'sha3-224' | 'sha3-256' | 'sha3-384' | 'sha3-512';
+
 const hashTypes = workerData.hashTypes;
 
 type T_HashTypeKey = keyof typeof hashTypes;
@@ -257,7 +265,7 @@ else if( workerData.workerType === 'chunk' ){
   const sharedChunk: Uint8Array = new Uint8Array( workerData.sharedArrayBufferForChunk ),
     sharedStateControl: Uint8Array = new Uint8Array( workerData.sharedArrayBufferForStateControl ),
     // @ts-ignore
-    fileHasherMap: Map<Partial<Record<T_HashTypeKey, T_EncodeType>>, any> = new Map<Partial<Record<T_HashTypeKey, T_EncodeType>>, any>();
+    fileHasherMap: Map<T_HashName, any> = new Map<T_HashName, any>();
 
   // @ts-ignore
   let fileHasher;
@@ -292,23 +300,25 @@ ${ error.message }
   parentPort!.on( 'message', async ( {
     type,
     chunkByteLength,
+    hashKeyOptions,
     hashOptions,
   }: {
     type: 'chunk' | 'digest';
     chunkByteLength?: number;
+    hashKeyOptions?: T_HashName;
     hashOptions?: Partial<Record<T_HashTypeKey, T_EncodeType>>;
   } ): Promise<void> => {
     if( type === 'chunk' ){
       if( Atomics.load( sharedStateControl, 0 ) === 1 ){
         startTimer = performance.now();
 
-        if( fileHasherMap.has( hashOptions as Partial<Record<T_HashTypeKey, T_EncodeType>> ) ){
-          fileHasher = fileHasherMap.get( hashOptions as Partial<Record<T_HashTypeKey, T_EncodeType>> );
+        if( fileHasherMap.has( hashKeyOptions as T_HashName ) ){
+          fileHasher = fileHasherMap.get( hashKeyOptions as T_HashName );
         }
         else{
           fileHasher = new ( await GetFileHasherModule() )( hashOptions );
 
-          fileHasherMap.set( hashOptions as Partial<Record<T_HashTypeKey, T_EncodeType>>, fileHasher );
+          fileHasherMap.set( hashKeyOptions as T_HashName, fileHasher );
         }
 
         // 每次收到 chunk 消息时：subarray() 同样不会复制底层数据，只是创建一个新的视图。
@@ -316,6 +326,7 @@ ${ error.message }
 
         MyConsole.Cyan( `
 模式：chunk
+累计已经处理的chunk字节数：${ fileHasher!.bytesProcessed() }
 (isMainThread:${ isMainThread }、threadId:${ threadId }、workerInsID:${ workerData.workerInsID })
 当前计算的哈希算法为：“${ Object.keys( hashOptions as Partial<Record<T_HashTypeKey, T_EncodeType>> ).join( ', ' ) }”。
 当前chunk的大小：${ chunkByteLength as number }字节，约为${ ( ( chunkByteLength as number ) / 1024 ).toFixed( 6 ) }KB，约为${ ( ( chunkByteLength as number ) / 1024 / 1024 ).toFixed( 12 ) }MB，约为${ ( ( chunkByteLength as number ) / 1024 / 1024 / 1024 ).toFixed( 18 ) }GB。

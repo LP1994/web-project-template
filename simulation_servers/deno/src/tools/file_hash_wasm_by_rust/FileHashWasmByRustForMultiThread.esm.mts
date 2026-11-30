@@ -84,9 +84,11 @@ function CheckHashTypes( hashOptions: Partial<Record<T_HashTypeKey, T_EncodeType
   }
 }
 
-function GetHashGroup( hashOptions: Partial<Record<T_HashTypeKey, T_EncodeType>> ): Array<Partial<Record<T_HashTypeKey, T_EncodeType>>>{
+function GetHashGroup( hashOptions: Partial<Record<T_HashTypeKey, T_EncodeType>> ): [ Array<T_HashName>, Array<Partial<Record<T_HashTypeKey, T_EncodeType>>> ]{
   const hashOptionsKeys: Array<[ T_HashTypeKey, T_EncodeType ]> = Object.entries( hashOptions ) as Array<[ T_HashTypeKey, T_EncodeType ]>,
-    hashObj: Partial<Record<T_HashName, Partial<Record<T_HashTypeKey, T_EncodeType>>>> = {};
+    hashObj: Partial<Record<T_HashName, Partial<Record<T_HashTypeKey, T_EncodeType>>>> = {},
+    arrForKey: Array<T_HashName> = [] as Array<T_HashName>,
+    arrForValue: Array<Partial<Record<T_HashTypeKey, T_EncodeType>>> = [];
 
   hashOptionsKeys.forEach( ( [ item, value ]: [ T_HashTypeKey, T_EncodeType ] ): void => {
     if( ( hashTypes[ item as T_HashTypeKey ] ) in hashObj ){
@@ -97,7 +99,15 @@ function GetHashGroup( hashOptions: Partial<Record<T_HashTypeKey, T_EncodeType>>
     }
   } );
 
-  return Object.values( hashObj );
+  Object.entries( hashObj ).forEach( ( [ key, value ]: [ string, Partial<Record<T_HashTypeKey, T_EncodeType>> ] ): void => {
+    arrForKey.push( key as T_HashName );
+    arrForValue.push( value as Partial<Record<T_HashTypeKey, T_EncodeType>> );
+  } );
+
+  return [
+    arrForKey,
+    arrForValue,
+  ];
 }
 
 function CreateWorkerIns( filePath: URL, hashOptions: Partial<Record<T_HashTypeKey, T_EncodeType>>, chunkSize: number, workerInsIndex: number ): Promise<boolean>{
@@ -380,7 +390,7 @@ export async function FileHashWasmByRustForFilePathForMultiThread( {
 
   const threadQuantity: number = cpus().length - 1;
 
-  hashGroupArr = GetHashGroup( hashOptions );
+  hashGroupArr = GetHashGroup( hashOptions )[ 1 ];
 
   hashQuantity = hashGroupArr.length;
 
@@ -459,6 +469,10 @@ export class FileHashWasmByRustForChunkForMultiThread {
    */
   #sharedStateControl: Uint8Array;
 
+  #hashGroupKeyArr: Array<T_HashName>;
+
+  #hashGroupKeyArrByBackup: Array<T_HashName>;
+
   #hashGroupArr: Array<Partial<Record<T_HashTypeKey, T_EncodeType>>>;
 
   #hashGroupArrByBackup: Array<Partial<Record<T_HashTypeKey, T_EncodeType>>>;
@@ -531,7 +545,12 @@ export class FileHashWasmByRustForChunkForMultiThread {
 
     const threadQuantity: number = cpus().length - 1;
 
-    this.#hashGroupArr = GetHashGroup( hashOptions );
+    [
+      this.#hashGroupKeyArr,
+      this.#hashGroupArr,
+    ] = GetHashGroup( hashOptions );
+
+    this.#hashGroupKeyArrByBackup = structuredClone( this.#hashGroupKeyArr );
 
     this.#hashGroupArrByBackup = structuredClone( this.#hashGroupArr );
 
@@ -640,6 +659,7 @@ threadId:${ workerIns.threadId }
           workerIns.postMessage( {
             type: 'chunk',
             chunkByteLength: this.#chunkByteLength,
+            hashKeyOptions: this.#hashGroupKeyArr.shift() as T_HashName,
             hashOptions: this.#hashGroupArr.shift() as Partial<Record<T_HashTypeKey, T_EncodeType>>,
           } );
         }
@@ -700,6 +720,8 @@ ${ error.message }
 
   #resetForChunkState(): void{
     this.#startTimer = 0;
+
+    this.#hashGroupKeyArr = structuredClone( this.#hashGroupKeyArrByBackup );
 
     this.#hashGroupArr = structuredClone( this.#hashGroupArrByBackup );
 
@@ -783,6 +805,7 @@ update方法(isMainThread:${ isMainThread })--->End
       workerIns.postMessage( {
         type: 'chunk',
         chunkByteLength: this.#chunkByteLength,
+        hashKeyOptions: this.#hashGroupKeyArr.shift() as T_HashName,
         hashOptions: this.#hashGroupArr.shift() as Partial<Record<T_HashTypeKey, T_EncodeType>>,
       } );
     } );
