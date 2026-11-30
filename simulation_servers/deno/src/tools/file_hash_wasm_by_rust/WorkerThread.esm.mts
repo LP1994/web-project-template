@@ -328,7 +328,7 @@ ${ error.message }
 
         MyConsole.Cyan( `
 模式：chunk
-累计已经处理的各个chunk加总起来的大小：${ bytesProcessed }字节，约为${ bytesProcessed / 1024 }KB，约为${ bytesProcessed / 1024 / 1024 }MB，约为${ bytesProcessed / 1024 / 1024 / 1024 }GB。
+累计已经处理的各个chunk加总起来的大小：${ bytesProcessed }字节，约为${ bytesProcessed / BigInt( 1024 ) }KB，约为${ bytesProcessed / BigInt( 1024 ) / BigInt( 1024 ) }MB，约为${ bytesProcessed / BigInt( 1024 ) / BigInt( 1024 ) / BigInt( 1024 ) }GB。
 (isMainThread:${ isMainThread }、threadId:${ threadId }、workerInsID:${ workerData.workerInsID })
 当前计算的哈希算法为：“${ Object.keys( hashOptions as Partial<Record<T_HashTypeKey, T_EncodeType>> ).join( ', ' ) }”。
 当前chunk的大小：${ chunkByteLength as number }字节，约为${ ( ( chunkByteLength as number ) / 1024 ).toFixed( 6 ) }KB，约为${ ( ( chunkByteLength as number ) / 1024 / 1024 ).toFixed( 12 ) }MB，约为${ ( ( chunkByteLength as number ) / 1024 / 1024 / 1024 ).toFixed( 18 ) }GB。
