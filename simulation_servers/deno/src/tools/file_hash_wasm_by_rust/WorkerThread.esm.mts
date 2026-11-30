@@ -324,7 +324,7 @@ ${ error.message }
         // 每次收到 chunk 消息时：subarray() 同样不会复制底层数据，只是创建一个新的视图。
         fileHasher!.update( sharedChunk.subarray( 0, chunkByteLength, ) );
 
-        const bytesProcessed: number = fileHasher!.bytesProcessed();
+        const bytesProcessed: bigint = fileHasher!.bytesProcessed();
 
         MyConsole.Cyan( `
 模式：chunk
