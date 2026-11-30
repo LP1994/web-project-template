@@ -135,9 +135,15 @@ else{
 
   const startTimer: number = performance.now();
 
+  let result: boolean;
+
   for await( const chunk of
     readStream ){
-    await myFileHash!.update( chunk );
+    result = await myFileHash!.update( chunk );
+
+    if( result !== true ){
+      throw new Error( `本次chunk调用update方法失败！！！` );
+    }
   }
 
   console.dir( await myFileHash!.digest() );
