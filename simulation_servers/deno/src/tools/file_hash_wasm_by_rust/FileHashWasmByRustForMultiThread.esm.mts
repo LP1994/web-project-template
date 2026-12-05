@@ -275,7 +275,8 @@ let startTimer: number = 0,
   hashGroupArr: Array<Partial<Record<T_HashTypeKey, T_EncodeType>>> = [],
   result: Partial<Record<T_HashTypeKey, T_EncodeType>> = {};
 
-const hashOptionsDefault: Partial<Record<T_HashTypeKey, T_EncodeType>> = {
+const chunkSizeDefault: number = 4 * 1024 * 1024,
+  hashOptionsDefault: Partial<Record<T_HashTypeKey, T_EncodeType>> = {
     'md5': {
       'hex': '',
       'base64': '',
@@ -378,7 +379,7 @@ export async function FileHashWasmByRustForFilePathForMultiThread( {
     throw new Error( '函数FileHashWasmByRustForFilePathForMultiThread的参数对象中必须有filePath参数！' );
   } )(),
   hashOptions = hashOptionsDefault,
-  chunkSize = 4 * 1024 * 1024,
+  chunkSize = chunkSizeDefault,
 }: {
   filePath?: URL;
   hashOptions?: Partial<Record<T_HashTypeKey, T_EncodeType>>;
@@ -498,7 +499,7 @@ export class FileHashWasmByRustForChunkForMultiThread {
 
   public constructor( {
     hashOptions = hashOptionsDefault,
-    chunkSize = 4 * 1024 * 1024,
+    chunkSize = chunkSizeDefault,
   }: {
     hashOptions?: Partial<Record<T_HashTypeKey, T_EncodeType>>;
     chunkSize?: number;
