@@ -524,7 +524,11 @@ opt-level = 3
 
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = [
-  "-O3"
+  "-O3",
+  "--strip-debug",
+  "--strip-producers",
+  "--converge",
+  "--enable-simd"
 ]
 
 查看编译后的.wasm是否开启了“SIMD128”：
