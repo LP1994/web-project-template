@@ -2440,6 +2440,8 @@ const aliasConfig = {
   devServerConfig = {
     // 除非由“allowedHosts”配置或与Host标头不同，否则不允许在Origin标头中具有IP地址的请求连接到WebSocket服务器。<br />
     allowedHosts: 'all',
+    // webpack-dev-server v6.2.0开始使用该配置项，其默认值为：'auto'。
+    allowedOrigins: 'all',
     bonjour: true,
     client: {
       logging: 'info',
@@ -2447,6 +2449,8 @@ const aliasConfig = {
         runtimeErrors: true,
         errors: true,
         warnings: false,
+        // 用于覆盖层（overlay）的 Trusted Types 策略名称。默认为 'webpack-dev-server#overlay'。
+        // trustedTypesPolicyName: 'webpack-dev-server#overlay',
       },
       progress: true,
       reconnect: true,
@@ -3123,6 +3127,11 @@ req.url--->${ req.url }<---End
           view: 'details',
         },
         watch: true,
+        // 通过设置 `static.deny: true`，系统会拒绝访问静态目录下的，即采用默认的敏感文件列表，包括 `.env`、`.env.*`、密钥与证书文件、`.npmrc`、`.yarnrc.yml` 以及 `.git` 目录，并返回 403 错误；
+        // 这些文件或目录也不会出现在目录列表中。您也可以自行指定要拒绝访问的匹配模式。
+        // 该功能目前默认处于关闭状态。
+        // 也可自定义匹配模式（支持使用 `*`、`?` 和 `{a,b}`）。
+        deny: true,
       };
 
       return arr.map( item => {
