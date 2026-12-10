@@ -576,22 +576,22 @@ const browserslist = [
     // 'Opera >= 55',
     // PC端完全支持ES 6（ECMAScript 2015）的主流浏览器 End
 
-    // PC端各主流浏览器的最新版本，至20261205。Start
-    'Chrome >= 158',
+    // PC端各主流浏览器的最新版本，至20261209。Start
+    'Chrome >= 159',
     // 这里的Edge是指新版的微软Edge，其基于Chromium，带有Blink和V8引擎，后来其最新的版本号，也基本跟Chrome版本号保持一致了。
-    'Edge >= 158',
+    'Edge >= 159',
     'Firefox >= 161',
     'Safari >= 27',
     'Opera >= 141',
-    // PC端各主流浏览器的最新版本，至20261205。End
+    // PC端各主流浏览器的最新版本，至20261209。End
 
-    // 移动端各主流浏览器的最新版本，至20261205。Start
-    'ChromeAndroid >= 158',
+    // 移动端各主流浏览器的最新版本，至20261209。Start
+    'ChromeAndroid >= 159',
     // 从Android 4.4后Android WebView直接跟Chrome同步。
-    'Android >= 158',
+    'Android >= 159',
     'FirefoxAndroid >= 161',
     'iOS >= 27',
-    // 移动端各主流浏览器的最新版本，至20261205。End
+    // 移动端各主流浏览器的最新版本，至20261209。End
   ],
   /**
    * 每个目标环境都是一个环境名称，后跟一个版本号。当前支持以下环境名称：<br />
@@ -622,17 +622,17 @@ const browserslist = [
 
     'es2025',
 
-    // PC端各主流浏览器的最新版本，至20261205。Start
-    'chrome158',
-    'edge158',
+    // PC端各主流浏览器的最新版本，至20261209。Start
+    'chrome159',
+    'edge159',
     'firefox161',
     'safari27',
     'opera141',
-    // PC端各主流浏览器的最新版本，至20261205。End
+    // PC端各主流浏览器的最新版本，至20261209。End
 
-    // 移动端各主流浏览器的最新版本，至20261205。Start
+    // 移动端各主流浏览器的最新版本，至20261209。Start
     'ios27',
-    // 移动端各主流浏览器的最新版本，至20261205。End
+    // 移动端各主流浏览器的最新版本，至20261209。End
   ],
   /**
    * 目标浏览器版本。<br />
@@ -666,19 +666,19 @@ const browserslist = [
     // opera: 55,
     // PC端完全支持ES 6（ECMAScript 2015）的主流浏览器 End
 
-    // PC端各主流浏览器的最新版本，至20261205。Start
-    chrome: 158,
-    edge: 158,
+    // PC端各主流浏览器的最新版本，至20261209。Start
+    chrome: 159,
+    edge: 159,
     firefox: 161,
     safari: 27,
     opera: 141,
-    // PC端各主流浏览器的最新版本，至20261205。End
+    // PC端各主流浏览器的最新版本，至20261209。End
 
-    // 移动端各主流浏览器的最新版本，至20261205。Start
+    // 移动端各主流浏览器的最新版本，至20261209。Start
     /*从Android 4.4后Android WebView直接跟Chrome同步。*/
-    android: 158,
+    android: 159,
     ios: 27,
-    // 移动端各主流浏览器的最新版本，至20261205。End
+    // 移动端各主流浏览器的最新版本，至20261209。End
   },
   /**
    * 编译目标配置。
@@ -11342,6 +11342,7 @@ req.url--->${ req.url }<---End
                 // 尽可能减少CSS计算表达式，确保浏览器兼容性和压缩。
                 calc: postcssCalcConfig,
                 // 在hex、hsl、rgb和CSS关键字之间转换，以产生最小的等效颜色值。
+                // 在cssnano v10中！colormin: { overrideBrowserslist: 'ie 11' }，会引发错误，因为忽略这些目标会导致目标范围在无提示的情况下被扩大。
                 colormin: true,
                 // 在等效长度、时间和角度值之间转换。请注意，默认情况下，不会转换长度值。
                 convertValues: {
@@ -11359,6 +11360,10 @@ req.url--->${ req.url }<---End
                   // 值类型：boolean，默认值：false，删除所有标记为重要的评论。
                   removeAll: true,
                   // 值类型：boolean，默认值：false，删除所有标记为重要的评论，但保留第一个。
+                  // 注意：
+                  // 1、cssnano v10中！有较大变更！已移除 removeAllButFirst 选项！discardComments 不再包含 removeAllButFirst 选项。
+                  // 2、现在，所有标记为重要的注释（/*!）都会被保留，除非通过 `removeAll` 或 `remove` 命令要求删除。向 cssnano 传递 `removeAllButFirst` 参数现在会引发错误。
+                  // 3、重要的注释通常包含许可信息。`removeAllButFirst` 选项的初衷可能是仅保留包含许可信息的注释，但许多 CSS 文件中后续的重要注释中也包含许可信息。
                   removeAllButFirst: false,
                 },
                 // 删除重复的规则、规则和声明。请注意，这仅适用于精确重复。
