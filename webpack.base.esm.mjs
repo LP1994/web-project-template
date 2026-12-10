@@ -11324,6 +11324,25 @@ req.url--->${ req.url }<---End
            * 1、minify跟minimizerOptions是一对一的关系，具体要看文档。<br />
            */
           minimizerOptions: {
+            /**
+             * 注意：
+             * 1、cssnano 10中，在诸如“default”之类的预设字符串现在会引发错误！
+             * 2、在cssnano 10之前的版本中，配置选项的格式未被充分说明，因此往往难以明确哪些选项是有效的，以及预期结果会是什么。
+             * 3、在cssnano 9、10中，当未指定预设时，cssnano 会运行默认预设。如：
+             * // cssnano 9
+             * cssnano({ preset: 'default' });
+             * // cssnano 10
+             * cssnano();
+             * 4、cssnano 10中，从 cssnano/presets/default、cssnano/presets/lite 或 cssnano/presets/advanced 导入其他预设。预设数组中的插件设置已移至 disable 和 options 键下。
+             * 5、在cssnano 10中，预设的配置写法为：
+             * preset: [
+             *   'advanced',
+             *   {
+             *     options: { discardComments: { removeAll: true, }, },
+             *     disable: [ 'colormin', ],
+             *   }
+             * ]
+             */
             preset: [
               // 有效值有：default、advanced、lite、cssnano-preset-default（要安装）、cssnano-preset-advanced（要安装）、cssnano-preset-lite（要安装）。
               'advanced',
