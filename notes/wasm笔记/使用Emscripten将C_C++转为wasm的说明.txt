@@ -22,7 +22,7 @@ PS：会通过网路下载安装所需的资源包！所以网络要好些，不
 创建新的系统环境变量：
 EMSDK=D:\EmscriptenSDK\App\emsdk
 EMSDK_PYTHON=D:\EmscriptenSDK\App\emsdk\python\3.13.3_64bit\python.exe
-EMSDK_NODE=D:\EmscriptenSDK\App\emsdk\node\22.16.0_64bit\bin\node.exe
+EMSDK_NODE=D:\EmscriptenSDK\App\emsdk\node\24.19.0_64bit\node.exe
 系统环境变量PATH中需要添加：
 D:\EmscriptenSDK\App\emsdk
 D:\EmscriptenSDK\App\emsdk\upstream\emscripten
