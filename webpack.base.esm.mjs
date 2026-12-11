@@ -580,16 +580,16 @@ const browserslist = [
     'Chrome >= 159',
     // 这里的Edge是指新版的微软Edge，其基于Chromium，带有Blink和V8引擎，后来其最新的版本号，也基本跟Chrome版本号保持一致了。
     'Edge >= 159',
-    'Firefox >= 161',
+    'Firefox >= 162',
     'Safari >= 27',
-    'Opera >= 141',
+    'Opera >= 142',
     // PC端各主流浏览器的最新版本，至20261209。End
 
     // 移动端各主流浏览器的最新版本，至20261209。Start
     'ChromeAndroid >= 159',
     // 从Android 4.4后Android WebView直接跟Chrome同步。
     'Android >= 159',
-    'FirefoxAndroid >= 161',
+    'FirefoxAndroid >= 162',
     'iOS >= 27',
     // 移动端各主流浏览器的最新版本，至20261209。End
   ],
@@ -625,9 +625,9 @@ const browserslist = [
     // PC端各主流浏览器的最新版本，至20261209。Start
     'chrome159',
     'edge159',
-    'firefox161',
+    'firefox162',
     'safari27',
-    'opera141',
+    'opera142',
     // PC端各主流浏览器的最新版本，至20261209。End
 
     // 移动端各主流浏览器的最新版本，至20261209。Start
@@ -669,9 +669,9 @@ const browserslist = [
     // PC端各主流浏览器的最新版本，至20261209。Start
     chrome: 159,
     edge: 159,
-    firefox: 161,
+    firefox: 162,
     safari: 27,
-    opera: 141,
+    opera: 142,
     // PC端各主流浏览器的最新版本，至20261209。End
 
     // 移动端各主流浏览器的最新版本，至20261209。Start
