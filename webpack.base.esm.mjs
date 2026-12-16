@@ -3132,6 +3132,10 @@ req.url--->${ req.url }<---End
         // 该功能目前默认处于关闭状态。
         // 也可自定义匹配模式（支持使用 `*`、`?` 和 `{a,b}`）。
         deny: true,
+        // 将 static.followSymlinks 设为 false 后，系统将对静态目录中任何指向目录外部的符号链接（或 Windows 连接点）的请求返回 403 错误；
+        // 而指向该目录内部位置的链接仍可正常工作。
+        // 默认值为 true，将在下一个主要版本中改为 false。
+        followSymlinks: true,
       };
 
       return arr.map( item => {
@@ -4370,7 +4374,7 @@ req.url--->${ req.url }<---End
               else{
                 throw new Error( '你需要安装该npm包：@babel/runtime-corejs3，请在项目根目录下执行该命令：npm --force install -D @babel/runtime-corejs3' );
               }
-            } )() || '8.1.7',
+            } )() || '8.1.8',
           },
         ],
 
