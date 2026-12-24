@@ -13,7 +13,6 @@ See the Apache Version 2.0 License for specific language governing permissions
 and limitations under the License.
 ***************************************************************************** */
 
-
 interface SymbolConstructor {
     /**
      * A reference to the prototype.
@@ -35,7 +34,7 @@ interface SymbolConstructor {
 
     /**
      * Returns a key from the global symbol registry matching the given Symbol if found.
-     * Otherwise, returns a undefined.
+     * Otherwise, returns undefined.
      * @param sym Symbol to find the key for.
      */
     keyFor(sym: symbol): string | undefined;
